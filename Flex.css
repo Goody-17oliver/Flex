@@ -15,12 +15,19 @@ body {
   background-size: contain;
   width: 80%;
   padding: 20px 0;
+
+  display: flex;
+  flex-direction: column; /* whole page is a flex column */
+  gap: 40px;
 }
 
+/* ===== Header ===== */
 header {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   padding: 15px 0;
 }
 
@@ -28,6 +35,7 @@ header {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-grow: 1; /* allows logo to take space if nav shrinks */
 }
 
 .logo-icon {
@@ -49,12 +57,16 @@ nav {
   display: flex;
   align-items: center;
   gap: 30px;
+  flex-grow: 2; /* nav takes more space */
 }
 
 .nav-links {
   display: flex;
+  flex-direction: row;
   gap: 30px;
   list-style: none;
+  flex-grow: 1;
+  justify-content: flex-end;
 }
 
 .nav-links a {
@@ -69,6 +81,7 @@ nav {
   color: #3B82F6;
 }
 
+/* ===== Button (Fixed) ===== */
 .btn {
   background-color: #3B82F6;
   color: #fff;
@@ -79,60 +92,92 @@ nav {
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+
+  display: inline-flex;       /* keeps width to content */
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;             /* no grow, no shrink */
 }
 
 .btn:hover {
   background-color: #2563EB;
 }
 
+/* ===== Hero Section ===== */
 .hero {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  gap: 30px;
   padding: 50px 0;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-grow: 1; 
+  align-items: flex-start; /* ✅ keeps button same width as header */
+  /* 👉 use align-items: center; if you want it centered */
 }
 
 .hero-text h1 {
   font-size: 42px;
   font-weight: 700;
   color: #0F172A;
-  margin-bottom: 20px;
 }
 
 .hero-text p {
   font-size: 16px;
   color: #6B7280;
-  margin-bottom: 20px;
+}
+
+.hero-image {
+  flex-grow: 1; /* image balances text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .hero-image img {
   max-width: 400px;
+  flex-shrink: 1; /* image shrinks on smaller screens */
 }
-h4{
+
+/* ===== Features Section ===== */
+h4 {
   font-size: 30px;
-   font-weight: 700;
+  font-weight: 700;
   color: #0F172A;
+  text-align: center;
 }
+
 .features {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
-  margin-top: 50px;
+  flex-wrap: wrap; /* lets them wrap on tablet/phone */
+  gap: 20px;
 }
 
 .product {
+  flex: 1 1 30%; /* grow, shrink, basis */
   text-align: center;
-  width: 30%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .product img {
   width: 60px;
-  margin-bottom: 15px;
+  margin: 0 auto;
 }
 
 .product h2 {
   font-size: 20px;
   color: #111827;
-  margin-bottom: 10px;
 }
 
 .product p {
@@ -141,11 +186,11 @@ h4{
   line-height: 1.5;
 }
 
-
+/* ===== Tablet (768px and below) ===== */
 @media (max-width: 768px) {
   .container {
     width: 95%;
-    padding: 15px 0;
+    padding: 15px;
   }
 
   header {
@@ -154,50 +199,50 @@ h4{
   }
 
   nav {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 15px;
   }
 
   .hero {
     flex-direction: column;
     text-align: center;
-    padding: 30px 0;
   }
 
-  .hero-image img {
-    max-width: 300px;
-    margin-top: 20px;
+  .hero-text {
+    align-items: center; /* ✅ center button/text on tablet */
   }
 
   .features {
-    flex-wrap: wrap;
-    gap: 20px;
     justify-content: center;
   }
 
   .product {
-    width: 45%;
+    flex: 1 1 45%;
   }
 }
 
+/* ===== Phone (480px and below) ===== */
 @media (max-width: 480px) {
   .container {
     width: 100%;
     padding: 10px;
   }
 
-  .logo-text {
-    font-size: 16px;
+  nav {
+    flex-direction: column;
+    align-items: center;
   }
 
   .nav-links {
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
+    text-align: center;
   }
 
   .btn {
-    width: 100%;
-    text-align: center;
+    width: auto;   /* button stays same size */
   }
 
   .hero-text h1 {
@@ -209,20 +254,14 @@ h4{
   }
 
   .hero-image img {
-    max-width: 250px;
-  }
-
-  h4 {
-    font-size: 24px;
-    text-align: center;
+    max-width: 220px;
   }
 
   .features {
     flex-direction: column;
-    align-items: center;
   }
 
   .product {
-    width: 100%;
+    flex: 1 1 100%;
   }
 }
